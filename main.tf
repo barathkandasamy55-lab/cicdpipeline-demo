@@ -3,7 +3,7 @@ resource "google_project_service" "compute_api" {
   service = "compute.googleapis.com"
 }
 
-module "compute_instance" {
+module "compute_instance1" {
   source         = "./modules/vm"
   zone           = var.zone
   instance_name  = "barath-demo"
