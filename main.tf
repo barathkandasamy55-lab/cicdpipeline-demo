@@ -21,7 +21,7 @@ resource "google_storage_bucket" "barath_121" {
    uniform_bucket_level_access = true
    labels = {
      environment = "test"
-     team        = "team_a"
+     team        = "team_ab"
    }
 }
 
