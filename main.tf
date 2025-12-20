@@ -1,0 +1,20 @@
+resource "google_project_service" "compute_api" {
+  project = var.project_id
+  service = "compute.googleapis.com"
+}
+
+module "compute_instance" {
+  source         = "./modules/vm"
+  zone           = var.zone
+  instance_name  = "barath-demo"
+  machine_type   = "e2-micro"
+}
+
+module "compute_instance2" {
+  source         = "./modules/vm"
+  zone           = "us-central1-b"
+  instance_name  = "barath-demo-vm2"
+  machine_type   = "e2-small"
+  enable_http   = false
+}
+
