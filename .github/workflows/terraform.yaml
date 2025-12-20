@@ -3,7 +3,6 @@ name: Terraform GCP Preview Environment
 on:
   pull_request:
     branches:
-      - test
       - main
 
   workflow_dispatch:
