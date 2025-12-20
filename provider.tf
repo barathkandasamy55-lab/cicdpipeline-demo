@@ -8,8 +8,6 @@ terraform {
 }
 
 provider "google" {
-  project = "terraformtraining-461819"
+  project = var.project_id
   region  = "us-central1"
-  zone        = var.zone
-  credentials = file(var.credentials_file)
 }
