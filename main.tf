@@ -22,7 +22,6 @@ resource "google_storage_bucket" "barath_121" {
    labels = {
      environment = "test"
      team        = "team_ab"
-     team        = "team_a"
    }
 }
 
