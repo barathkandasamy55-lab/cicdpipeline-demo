@@ -1,0 +1,50 @@
+name: Terraform GCP CI/CD
+
+on:
+  pull_request:
+    branches:
+      - test
+  workflow_dispatch:
+
+jobs:
+  terraform:
+    name: Terraform Plan & Apply (GCP)
+    runs-on: ubuntu-latest
+
+    # MUST MATCH your GitHub Environment name exactly
+    environment: GCP_PROJECT_ID
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.6
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Setup gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: |
+          terraform plan \
+            -var="project_id=${{ secrets.GCP_PROJECT_ID }}" \
+            -out=tfplan
+
+      - name: Terraform Apply (Manual Only)
+        if: github.event_name == 'workflow_dispatch'
+        run: terraform apply -auto-approve tfplan
