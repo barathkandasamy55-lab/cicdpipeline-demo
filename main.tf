@@ -18,3 +18,14 @@ module "compute_instance2" {
   enable_http   = false
 }
 
+resource "google_storage_bucket" "barath_11" {
+   name          = "bucket_cicd-demo"
+   location      = "us-central1"
+   force_destroy = true  
+   uniform_bucket_level_access = true
+   labels = {
+     environment = "test"
+     team        = "team_a"
+   }
+}
+
