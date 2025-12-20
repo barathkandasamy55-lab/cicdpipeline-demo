@@ -19,7 +19,7 @@ module "compute_instance2" {
 }
 
 resource "google_storage_bucket" "barath_11" {
-   name          = "bucket_cicd-demo"
+   name          = "bucket_cicd-demo83"
    location      = "us-central1"
    force_destroy = true  
    uniform_bucket_level_access = true
