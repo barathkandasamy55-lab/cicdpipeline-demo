@@ -48,3 +48,9 @@ jobs:
       - name: Terraform Apply (Manual Only)
         if: github.event_name == 'workflow_dispatch'
         run: terraform apply -auto-approve tfplan
+        
+      - name: Terraform Destroy
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'destroy'
+        run: |
+          terraform destroy -auto-approve \
+            -var="project_id=${{ secrets.GCP_PROJECT_ID }}"
