@@ -1,7 +1,3 @@
-resource "google_project_service" "compute_api" {
-  project = var.project_id
-  service = "compute.googleapis.com"
-}
 
 module "compute_instance1" {
   source         = "./modules/vm"
